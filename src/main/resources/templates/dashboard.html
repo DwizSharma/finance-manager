@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Personal Finance Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/addIncome}">Add Income</a>
+        <a th:href="@{/addExpense}">Add Expense</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+
+    <h1 th:text="'Welcome, ' + ${user.username}">Welcome</h1>
+
+    <div class="card-row">
+        <div class="stat-card">
+            <div class="label">Net Balance</div>
+            <div class="value" th:text="${netBalance}">0</div>
+        </div>
+        <div class="stat-card income">
+            <div class="label">This Month's Income</div>
+            <div class="value" th:text="${monthlyIncome}">0</div>
+        </div>
+        <div class="stat-card expense">
+            <div class="label">This Month's Expenses</div>
+            <div class="value" th:text="${monthlyExpense}">0</div>
+        </div>
+    </div>
+
+    <h2>Budgets</h2>
+    <table>
+        <thead>
+            <tr><th>Category</th><th>Monthly Limit</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="b : ${budgets}">
+                <td th:text="${b.category.name}">Category</td>
+                <td th:text="${b.monthlyLimit}">0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Recent Expenses</h2>
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${expenseHistory}">
+                <td th:text="${e.date}">Date</td>
+                <td th:text="${e.category.name}">Category</td>
+                <td th:text="${e.description}">Description</td>
+                <td th:text="${e.amount}">0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Recent Income</h2>
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="i : ${incomeHistory}">
+                <td th:text="${i.date}">Date</td>
+                <td th:text="${i.category.name}">Category</td>
+                <td th:text="${i.description}">Description</td>
+                <td th:text="${i.amount}">0</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

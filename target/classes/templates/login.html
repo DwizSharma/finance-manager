@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Personal Finance Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container" style="max-width:400px;">
+    <h1>Personal Finance Manager</h1>
+    <h2>Login</h2>
+
+    <p class="error" th:if="${param.error}">Invalid username or password.</p>
+    <p class="success" th:if="${param.logout}">You have been logged out.</p>
+    <p class="success" th:if="${param.registered}">Registration successful, please log in.</p>
+
+    <form th:action="@{/login}" method="post">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button class="btn" type="submit">Login</button>
+    </form>
+
+    <p style="margin-top:16px;">No account? <a th:href="@{/register}">Register here</a></p>
+</div>
+</body>
+</html>
